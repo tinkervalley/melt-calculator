@@ -103,3 +103,61 @@ liquid.addEventListener("input", () => {
 });
 
 update();
+
+const cards = byId("method-cards");
+const steps = Array.from(cards.children);
+const previousStep = byId("previous-step");
+const nextStep = byId("next-step");
+const openMethod = byId("open-method");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let currentStep = 0;
+let scrollTimer;
+
+function showStep(index) {
+  currentStep = index;
+  const lastStep = index === steps.length - 1;
+  byId("step-count").textContent = `Step ${index + 1} of ${steps.length}`;
+  byId("step-progress").value = index + 1;
+  nextStep.textContent = lastStep ? "Done" : "Next step";
+  previousStep.disabled = index === 0;
+  steps.forEach((step, position) => {
+    step.setAttribute("aria-hidden", String(position !== index));
+  });
+}
+
+function scrollToStep(index, behavior = reducedMotion.matches ? "instant" : "smooth") {
+  if (index < 0 || index >= steps.length) return;
+  cards.scrollTo({ left: steps[index].offsetLeft, behavior });
+}
+
+cards.classList.add("is-swipeable");
+cards.tabIndex = 0;
+byId("step-progress").max = steps.length;
+byId("method-progress").hidden = false;
+byId("method-actions").hidden = false;
+showStep(0);
+
+cards.addEventListener("scroll", () => {
+  window.clearTimeout(scrollTimer);
+  scrollTimer = window.setTimeout(() => {
+    const index = steps.findIndex((step) => Math.abs(step.offsetLeft - cards.scrollLeft) <= 2);
+    if (index !== -1 && index !== currentStep) showStep(index);
+  }, 90);
+}, { passive: true });
+
+cards.addEventListener("keydown", (event) => {
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  event.preventDefault();
+  scrollToStep(currentStep + (event.key === "ArrowLeft" ? -1 : 1));
+});
+
+previousStep.addEventListener("click", () => scrollToStep(currentStep - 1));
+nextStep.addEventListener("click", () => {
+  if (currentStep < steps.length - 1) {
+    scrollToStep(currentStep + 1);
+    return;
+  }
+  openMethod.focus();
+  scrollToStep(0, "instant");
+  showStep(0);
+});

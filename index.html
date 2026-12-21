@@ -86,13 +86,17 @@
           <p id="message" class="hint" hidden></p>
         </div>
         <p class="hint">Use water, milk, beer, or your choice of liquid for the second addition.</p>
-        <a class="cook-link" href="#method">Cooking method</a>
+        <a class="cook-link" id="open-method" href="#method">Cooking method</a>
       </section>
     </div>
 
     <section class="method" id="method" aria-labelledby="method-heading">
       <h2 id="method-heading">Cooking method</h2>
-      <ol>
+      <div class="method-progress" id="method-progress" hidden>
+        <p id="step-count" role="status">Step 1 of 6</p>
+        <progress id="step-progress" value="1" max="6" aria-hidden="true"></progress>
+      </div>
+      <ol class="method-cards" id="method-cards">
         <li><h3>Grate &amp; weigh</h3><p>Finely grate <strong id="step-cheese">your cheese</strong>. Weigh the citric acid and baking soda into separate dishes. Measure the mixing water.<span id="step-weigh-liquid"> Weigh out your chosen liquid.</span></p></li>
         <li><h3>Dissolve the citric acid</h3><p>With the heat off, pour <strong id="step-water">the mixing water</strong> into a saucepan with room for foam. Stir in <strong id="step-acid">the citric acid</strong> until the grains dissolve.</p></li>
         <li><h3>Add the baking soda slowly</h3><p>Stir in <strong id="step-soda">the baking soda</strong> a little at a time. Pause if the foam rises. Stir until the fizzing has mostly stopped and no powder is visible.</p></li>
@@ -100,6 +104,10 @@
         <li><h3>Melt in the cheese</h3><p>Whisk in a small handful of grated cheese. Wait for it to melt before adding more. Keep the heat low and repeat until the sauce is smooth and glossy.</p></li>
         <li><h3>Check texture &amp; serve</h3><p>Take the pan off the heat when the sauce is smooth. It will thicken as it cools. If it looks oily or streaky, whisk well off the heat or blend briefly with an immersion blender. If it’s too thick, whisk in warm water a little at a time.</p></li>
       </ol>
+      <div class="method-actions" id="method-actions" hidden>
+        <button id="previous-step" type="button" aria-controls="method-cards" disabled>Previous</button>
+        <button id="next-step" type="button" aria-controls="method-cards">Next step</button>
+      </div>
     </section>
 
     <noscript><p>Enable JavaScript to calculate ingredient amounts for your batch.</p></noscript>

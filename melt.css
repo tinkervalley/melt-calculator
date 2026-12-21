@@ -97,6 +97,53 @@ input[type="range"] { display: block; width: 100%; min-height: 2.75rem; margin: 
 .method li { padding-left: .4rem; margin: 0 0 1rem; }
 .method li::marker { font-weight: 650; color: var(--accent); }
 
+.method-progress { color: var(--muted); font-size: .9375rem; font-weight: 650; }
+.method-progress progress { display: block; width: 100%; height: .4rem; margin: .45rem 0 .9rem; }
+.method-cards.is-swipeable {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  gap: .75rem;
+  max-width: none;
+  padding: 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  list-style: none;
+}
+.method-cards.is-swipeable li {
+  margin: 0;
+  min-height: clamp(13.5rem, 36vw, 16rem);
+  padding: clamp(1.15rem, 4vw, 2rem);
+  background: var(--butter);
+  border-radius: 1rem;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.method-cards.is-swipeable h3 {
+  margin-bottom: .6rem;
+  font: 500 clamp(1.6rem, 4vw, 2rem)/1.12 Georgia, serif;
+  letter-spacing: -.025em;
+}
+.method-cards.is-swipeable p { max-width: 60ch; }
+.method-actions:not([hidden]) { display: flex; gap: .75rem; margin-top: .75rem; }
+.method-actions button {
+  min-height: 2.75rem;
+  padding: .5rem .9rem;
+  border: 0;
+  border-radius: .7rem;
+  background: var(--butter);
+  color: var(--accent);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+}
+.method-actions button:disabled { cursor: default; opacity: .55; }
+.method-actions button:enabled:hover { text-decoration: underline; text-underline-offset: .2em; }
+#next-step { flex: 1; background: var(--accent); color: var(--on-accent); }
+
 @media (max-width: 43rem) {
   .calculator { grid-template-columns: minmax(0, 1fr); }
 }
